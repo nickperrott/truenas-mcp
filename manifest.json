@@ -1,0 +1,78 @@
+{
+  "manifest_version": "0.4",
+  "name": "truenas-mcp",
+  "display_name": "TrueNAS Manager",
+  "version": "0.1.0",
+  "description": "Manage your TrueNAS server — pools, datasets, snapshots, shares, and system health",
+  "author": {
+    "name": "Nick Perrott",
+    "url": "https://github.com/nickperrott"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nickperrott/truenas-mcp"
+  },
+  "license": "MIT",
+  "keywords": ["truenas", "nas", "zfs", "storage", "snapshots"],
+  "server": {
+    "type": "uv",
+    "entry_point": "server/main.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": ["run", "--directory", "${__dirname}", "python", "${__dirname}/server/main.py"],
+      "env": {
+        "TRUENAS_TRANSPORT": "${user_config.transport}",
+        "TRUENAS_URL": "${user_config.truenas_url}",
+        "TRUENAS_API_KEY": "${user_config.api_key}",
+        "TRUENAS_SSH_HOST": "${user_config.ssh_host}",
+        "TRUENAS_SSH_USER": "${user_config.ssh_user}"
+      }
+    }
+  },
+  "user_config": {
+    "transport": {
+      "type": "string",
+      "title": "Transport",
+      "description": "How to connect to TrueNAS. Use 'websocket' for direct API connection or 'ssh' for SSH + midclt.",
+      "default": "websocket"
+    },
+    "truenas_url": {
+      "type": "string",
+      "title": "TrueNAS URL",
+      "description": "WebSocket URL (e.g., ws://192.168.1.100/api/current). Required for WebSocket transport.",
+      "required": false
+    },
+    "api_key": {
+      "type": "string",
+      "title": "TrueNAS API Key",
+      "description": "API key from TrueNAS (Settings > API Keys). Required for WebSocket transport.",
+      "sensitive": true,
+      "required": false
+    },
+    "ssh_host": {
+      "type": "string",
+      "title": "SSH Host",
+      "description": "TrueNAS hostname or IP for SSH connection. Required for SSH transport.",
+      "required": false
+    },
+    "ssh_user": {
+      "type": "string",
+      "title": "SSH User",
+      "description": "SSH username for TrueNAS connection.",
+      "default": "root",
+      "required": false
+    }
+  },
+  "tools": [
+    { "name": "list_pools", "description": "List ZFS storage pools with health and capacity" },
+    { "name": "list_datasets", "description": "List datasets with ZFS properties" },
+    { "name": "list_snapshots", "description": "List snapshots for a dataset" },
+    { "name": "list_smb_shares", "description": "List SMB/CIFS shares" },
+    { "name": "list_nfs_shares", "description": "List NFS exports" },
+    { "name": "get_alerts", "description": "Get active system alerts" },
+    { "name": "get_disk_health", "description": "Get SMART disk health status" },
+    { "name": "get_system_info", "description": "Get system hostname, version, uptime" },
+    { "name": "create_snapshot", "description": "Create a ZFS snapshot" },
+    { "name": "dismiss_alert", "description": "Dismiss a system alert" }
+  ]
+}
