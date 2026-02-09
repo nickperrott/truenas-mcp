@@ -1,0 +1,12 @@
+{
+  "name": "truenas",
+  "version": "1.0.0",
+  "description": "Manage your TrueNAS server -- pools, datasets, snapshots, shares, scrubs, and system health",
+  "author": {
+    "name": "Nick Perrott",
+    "url": "https://github.com/nickperrott"
+  },
+  "repository": "https://github.com/nickperrott/truenas-claude-plugin",
+  "license": "MIT",
+  "keywords": ["truenas", "nas", "zfs", "storage", "homelab"]
+}

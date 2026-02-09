@@ -1,10 +1,10 @@
-# TrueNAS MCP
+# TrueNAS Claude Plugin
 
-A Claude Desktop Extension for managing your TrueNAS server — pools, datasets, snapshots, shares, and system health.
+A Claude Desktop Extension and Claude Code Plugin for managing your TrueNAS server — pools, datasets, snapshots, shares, and system health.
 
 ## Install
 
-Download the latest `.mcpb` file from [Releases](https://github.com/nickperrott/truenas-mcp/releases) and double-click it (or drag it into Claude Desktop).
+Download the latest `.mcpb` file from [Releases](https://github.com/nickperrott/truenas-claude-plugin/releases) and double-click it (or drag it into Claude Desktop).
 
 Claude Desktop will prompt you to configure your connection:
 
@@ -44,8 +44,8 @@ SSHs into TrueNAS and runs `midclt call` commands against the local middleware s
 
 ```bash
 # Clone
-git clone https://github.com/nickperrott/truenas-mcp.git
-cd truenas-mcp
+git clone https://github.com/nickperrott/truenas-claude-plugin.git
+cd truenas-claude-plugin
 
 # Install deps
 uv sync

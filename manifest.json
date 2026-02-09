@@ -1,6 +1,6 @@
 {
   "manifest_version": "0.4",
-  "name": "truenas-mcp",
+  "name": "truenas-claude-plugin",
   "display_name": "TrueNAS Manager",
   "version": "0.1.0",
   "description": "Manage your TrueNAS server — pools, datasets, snapshots, shares, and system health",
@@ -10,7 +10,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/nickperrott/truenas-mcp"
+    "url": "https://github.com/nickperrott/truenas-claude-plugin"
   },
   "license": "MIT",
   "keywords": ["truenas", "nas", "zfs", "storage", "snapshots"],

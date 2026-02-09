@@ -1,0 +1,28 @@
+{
+  "description": "TrueNAS safety and session context hooks",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__truenas",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ${CLAUDE_PLUGIN_ROOT}/hooks/safety_check.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ${CLAUDE_PLUGIN_ROOT}/hooks/session_context.sh",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

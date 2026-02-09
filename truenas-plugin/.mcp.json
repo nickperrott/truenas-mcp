@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "truenas": {
+      "command": "uv",
+      "args": ["run", "--directory", "${CLAUDE_PLUGIN_ROOT}/..", "python", "${CLAUDE_PLUGIN_ROOT}/../server/main.py"],
+      "env": {
+        "TRUENAS_TRANSPORT": "",
+        "TRUENAS_URL": "",
+        "TRUENAS_API_KEY": "",
+        "TRUENAS_SSH_HOST": "",
+        "TRUENAS_SSH_USER": "root"
+      }
+    }
+  }
+}
